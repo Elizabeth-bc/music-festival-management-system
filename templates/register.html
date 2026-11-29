@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="login-layout">
+  <div class="login-art">
+    <div class="login-art-orb orb-one"></div><div class="login-art-orb orb-two"></div>
+    <a class="brand login-brand" href="{{ url_for('login') }}"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></a>
+    <div class="login-art-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT NIGHT OUT</div>
+      <h1>Find your<br><span>people.</span></h1>
+      <p>Make an account, discover upcoming shows, and keep your tickets in one place.</p>
+    </div>
+    <div class="login-art-foot"><span>LIVE STARTS HERE</span><span>02 — 06</span></div>
+  </div>
+  <div class="login-panel">
+    <div class="login-panel-inner">
+      <div class="mobile-brand brand"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></div>
+      <div class="eyebrow">JOIN THE CROWD</div>
+      <h2>Create your account</h2>
+      <p class="muted-copy">Sign up to find concerts and book tickets.</p>
+      <form method="post" class="form-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="field"><span>Full name</span><input type="text" name="full_name" autocomplete="name" placeholder="Your name" value="{{ request.form.get('full_name', '') }}" required autofocus></label>
+        <label class="field"><span>Email address</span><input type="email" name="email" autocomplete="email" placeholder="you@example.com" value="{{ request.form.get('email', '') }}" required></label>
+        <label class="field"><span>Password</span><input type="password" name="password" autocomplete="new-password" placeholder="At least 12 characters" minlength="12" required></label>
+        <label class="field"><span>Confirm password</span><input type="password" name="password_confirmation" autocomplete="new-password" placeholder="Enter your password again" minlength="12" required></label>
+        <button class="button button-primary button-wide" type="submit">Create account <span>→</span></button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

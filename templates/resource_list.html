@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ resource.title }}{% endblock %}
+{% block breadcrumb %}{{ resource.title }}{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">YOUR FESTIVAL, ORGANIZED</div><h1>{{ resource.title }}<span class="heading-period">.</span></h1>
+    <p class="muted-copy">{% if resource.slug == 'tickets' and current_user.role == 'customer' %}A little proof that great nights are ahead.{% else %}Keep every detail in rhythm.{% endif %}</p>
+  </div>
+  {% if can_manage or can_manage_users %}<a class="button button-primary" href="{{ url_for('new_resource', name=resource.slug) }}"><span>＋</span> Add {{ resource.singular }}{% if resource.singular != 'user' %}s{% endif %}</a>{% endif %}
+  {% if resource.slug == 'tickets' and current_user.role == 'customer' %}<a class="button button-primary" href="{{ url_for('buy_ticket') }}">Get tickets <span>→</span></a>{% endif %}
+</div>
+<div class="table-toolbar"><div class="table-count"><span class="count-dot"></span>{{ rows|length }} {{ resource.title|lower }} found</div><div class="toolbar-note">UPDATED JUST NOW <span>↻</span></div></div>
+{% if rows %}
+<div class="table-shell"><table class="data-table"><thead><tr>{% for column in resource.columns %}<th>{{ column|replace('_', ' ')|upper }}</th>{% endfor %}<th class="actions-heading">ACTIONS</th></tr></thead><tbody>
+{% for row in rows %}
+<tr>
+  {% for column in resource.columns %}
+  <td class="{% if loop.first %}primary-cell{% endif %}">
+    {% set value = row[column] %}
+    {% if column.endswith('_date') or column == 'purchase_date' %}{{ value|datefmt }}
+    {% elif column == 'start_time' %}{{ value|timefmt }}
+    {% elif column == 'ticket_price' or column == 'total_price' %}{% if value is not none %}${{ "%.2f"|format(value) }}{% else %}—{% endif %}
+    {% elif column == 'role' %}<span class="role-pill role-{{ value }}">{{ value|title }}</span>
+    {% elif column == 'status' %}<span class="status-pill">{{ value|title }}</span>
+    {% elif value is none %}<span class="muted-cell">—</span>
+    {% else %}{{ value }}{% endif %}
+  </td>
+  {% endfor %}
+  <td class="actions-cell">
+    {% if can_manage or (can_manage_users and resource.slug == 'users') %}
+    <a class="row-action" href="{{ url_for('edit_resource', name=resource.slug, record_id=row[resource.table ~ '_id']) }}">Edit</a>
+    {% endif %}
+    {% if can_delete %}
+    <form method="post" action="{{ url_for('delete_resource', name=resource.slug, record_id=row[resource.table ~ '_id']) }}" onsubmit="return confirm('Delete this {{ resource.singular }}?');">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="row-action row-action-danger" type="submit">Delete</button>
+    </form>
+    {% endif %}
+    {% if not can_manage and not can_manage_users and not can_delete %}<span class="muted-cell">—</span>{% endif %}
+  </td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">{% if resource.slug == 'tickets' %}▤{% else %}✳{% endif %}</div><strong>No {{ resource.title|lower }} yet</strong><span>{% if can_manage or can_manage_users %}Add your first one to get things moving.{% else %}Your tickets will appear here after purchase.{% endif %}</span>
+  {% if can_manage or can_manage_users %}<a class="button button-outline" href="{{ url_for('new_resource', name=resource.slug) }}">＋ Add {{ resource.singular }}</a>{% endif %}
+</div>
+{% endif %}
+{% endblock %}

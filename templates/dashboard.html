@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block breadcrumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading dashboard-heading">
+  <div><div class="eyebrow">YOUR FESTIVAL, AT A GLANCE</div><h1>{% if current_user.role == 'customer' %}Hey, {{ current_user.full_name.split()[0] }}{% else %}The big picture{% endif %}<span class="heading-period">.</span></h1><p class="muted-copy">{% if current_user.role == 'customer' %}Find your next show and keep your tickets close.{% else %}Everything happening across your festival universe.{% endif %}</p></div>
+  {% if current_user.role == 'customer' %}<a class="button button-primary" href="{{ url_for('buy_ticket') }}">Explore concerts <span>→</span></a>{% else %}<a class="button button-primary" href="{{ url_for('resource_list', name='concerts') }}">Manage concerts <span>→</span></a>{% endif %}
+</div>
+<div class="stats-grid {% if cards|length == 3 %}three-cards{% endif %}">
+  {% for card in cards %}
+  <article class="stat-card">
+    <div class="stat-top"><span class="stat-label">{{ card.label }}</span><span class="stat-icon stat-icon-{{ card.icon }}">{% if card.icon == 'ticket' %}▤{% elif card.icon == 'money' %}$ {% elif card.icon == 'calendar' %}▦{% else %}✳{% endif %}</span></div>
+    <div class="stat-value">{{ card.value }}</div>
+    <div class="stat-caption"><span class="stat-caption-dot"></span> {% if card.icon == 'money' %}All-time total{% else %}Across your events{% endif %}</div>
+  </article>
+  {% endfor %}
+</div>
+<section class="section-block">
+  <div class="section-heading"><div><div class="eyebrow">DON'T MISS A BEAT</div><h2>Coming up</h2></div><a class="text-link" href="{{ url_for('resource_list', name='concerts') }}">All concerts <span>→</span></a></div>
+  {% if upcoming %}
+  <div class="table-shell"><table class="data-table"><thead><tr><th>EVENT</th><th>ARTIST</th><th>VENUE</th><th>DATE</th><th>PRICE</th><th>AVAILABILITY</th></tr></thead><tbody>
+    {% for concert in upcoming %}
+    <tr><td class="primary-cell">{{ concert.title }}</td><td>{{ concert.artist_name }}</td><td>{{ concert.venue_name }}</td><td>{{ concert.concert_date|datefmt }} <span class="time-sub">{{ concert.start_time|timefmt }}</span></td><td class="price-cell">${{ "%.2f"|format(concert.ticket_price) }}</td><td><span class="availability-pill {% if concert.available_tickets < 50 %}limited{% endif %}"><span></span>{{ concert.available_tickets }} left</span></td></tr>
+    {% endfor %}
+  </tbody></table></div>
+  {% else %}
+  <div class="empty-state"><div class="empty-icon">♫</div><strong>No upcoming concerts yet</strong><span>Once concerts are added, they’ll show up here.</span></div>
+  {% endif %}
+</section>
+{% endblock %}

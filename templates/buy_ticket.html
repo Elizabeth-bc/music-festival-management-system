@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Find tickets{% endblock %}
+{% block breadcrumb %}Find tickets{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">YOUR NEXT GREAT NIGHT</div><h1>Find your show<span class="heading-period">.</span></h1><p class="muted-copy">Choose a concert and make the night yours.</p></div></div>
+{% if concerts %}
+<div class="event-grid">
+  {% for concert in concerts %}
+  <article class="event-card"><div class="event-card-top"><span class="event-date"><span>{{ concert.concert_date|datefmt }}</span><strong>{{ concert.start_time|timefmt }}</strong></span><span class="availability-pill {% if concert.available_tickets < 50 %}limited{% endif %}"><span></span>{{ concert.available_tickets }} left</span></div><h2>{{ concert.title }}</h2><p class="event-artist">{{ concert.artist_name }}</p><div class="event-venue">⌂ {{ concert.venue_name }}</div><div class="event-card-foot"><span class="event-price">${{ "%.2f"|format(concert.ticket_price) }} <small>/ ticket</small></span><form method="post" class="buy-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="concert_id" value="{{ concert.concert_id }}">
+    <label class="sr-only" for="qty-{{ concert.concert_id }}">Quantity</label><input id="qty-{{ concert.concert_id }}" class="quantity-input" type="number" name="quantity" value="1" min="1" max="{{ concert.available_tickets }}" required>
+    <button class="button button-primary button-small" type="submit">Book <span>→</span></button>
+  </form></div></article>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><div class="empty-icon">♫</div><strong>Nothing on sale right now</strong><span>New shows will appear here when they’re announced.</span></div>
+{% endif %}
+{% endblock %}

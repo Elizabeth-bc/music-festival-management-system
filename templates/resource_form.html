@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if is_edit else 'Add' }} {{ resource.singular }}{% endblock %}
+{% block breadcrumb %}<a href="{{ url_for('resource_list', name=resource.slug) }}">{{ resource.title }}</a><span class="crumb-separator">/</span>{{ 'Edit' if is_edit else 'Add new' }}{% endblock %}
+{% block content %}
+<div class="page-heading form-heading"><div><div class="eyebrow">{{ resource.title|upper }} / {{ 'UPDATE DETAILS' if is_edit else 'NEW RECORD' }}</div><h1>{{ 'Edit' if is_edit else 'Add a' }} {{ resource.singular }}<span class="heading-period">.</span></h1><p class="muted-copy">{% if resource.slug == 'users' %}Manage account details and access.{% else %}Fill in the details below to {% if is_edit %}save your changes{% else %}add this to Appollon{% endif %}.{% endif %}</p></div></div>
+<form method="post" class="edit-card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="form-grid">
+    {% for field in resource.fields %}
+    <label class="field {% if field.type == 'textarea' %}field-full{% endif %}">
+      <span>{{ field.label }}{% if field.required and not (is_edit and field.type == 'password') %}<i>*</i>{% endif %}</span>
+      {% if field.type == 'select' %}
+      <select name="{{ field.name }}" {% if field.required %}required{% endif %}>
+        {% if field.nullable %}<option value="">No festival (stand-alone)</option>{% else %}<option value="">Choose {{ field.label|lower }}</option>{% endif %}
+        {% for option_value, option_label in choices.get(field.name, ()) %}
+        <option value="{{ option_value }}" {% if values.get(field.name, '')|string == option_value|string %}selected{% endif %}>{{ option_label }}</option>
+        {% endfor %}
+      </select>
+      {% elif field.type == 'textarea' %}
+      <textarea name="{{ field.name }}" placeholder="{{ field.get('placeholder', '') }}" {% if field.required %}required{% endif %}>{{ values.get(field.name, '') }}</textarea>
+      {% else %}
+      <input type="{{ field.type }}" name="{{ field.name }}" value="{{ '' if field.type == 'password' else values.get(field.name, '') }}" placeholder="{{ field.get('placeholder', '') }}" {% if field.required and not (is_edit and field.type == 'password') %}required{% endif %} {% if is_edit and field.type == 'password' %}autocomplete="new-password" placeholder="Leave blank to keep current password"{% endif %} {% if field.get('min') %}min="{{ field.min }}"{% endif %} {% if field.get('step') %}step="{{ field.step }}"{% endif %}>
+      {% endif %}
+    </label>
+    {% endfor %}
+  </div>
+  <div class="form-card-foot"><span><i>*</i> Required fields</span><div class="form-actions"><a class="button button-quiet" href="{{ url_for('resource_list', name=resource.slug) }}">Cancel</a><button type="submit" class="button button-primary">{{ 'Save changes' if is_edit else 'Create ' ~ resource.singular }} <span>→</span></button></div></div>
+</form>
+{% endblock %}

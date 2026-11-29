@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block breadcrumb %}Reports{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><div class="eyebrow">THE NUMBERS BEHIND THE NOISE</div><h1>Reports & insights<span class="heading-period">.</span></h1><p class="muted-copy">Seven live SQL reports from your festival database.</p></div>
+</div>
+<div class="reports-grid">
+  {% for report in reports %}
+  <section class="report-card">
+    <div class="report-card-heading"><span class="report-number">{{ report.number }}</span><div><div class="eyebrow">DATABASE QUERY</div><h2>{{ report.title }}</h2></div></div>
+    {% if report.rows %}
+    <div class="table-shell"><table class="data-table"><thead><tr>{% for column in report.columns %}<th>{{ column|replace('_', ' ')|upper }}</th>{% endfor %}</tr></thead><tbody>
+      {% for row in report.rows %}
+      <tr>{% for column in report.columns %}<td class="{% if loop.first %}primary-cell{% endif %}">{% set value = row[column] %}{% if value is none %}—{% elif 'revenue' in column or 'spent' in column %}${{ "%.2f"|format(value) }}{% elif 'percent' in column %}{{ value }}%{% elif value is string and value|length > 32 %}{{ value[:29] }}…{% else %}{{ value }}{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody></table></div>
+    {% else %}
+    <div class="report-empty">No matching records yet.</div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
