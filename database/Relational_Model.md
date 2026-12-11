@@ -6,7 +6,6 @@ This model documents the six-table Supabase PostgreSQL design already reflected 
 
 ## ER diagram
 
-<img width="1388" height="2790" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/38068454-55fa-40d5-a95a-1f29db1d3662" />
 
 ```mermaid
 erDiagram
