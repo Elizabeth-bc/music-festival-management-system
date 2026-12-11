@@ -23,7 +23,7 @@ ORDER BY capacity DESC;
 -- Q4: Ticket revenue and tickets sold per festival.
 SELECT f.festival_id, f.name,
        COUNT(t.ticket_id) AS ticket_orders,
-       COALESCE(SUM(t.quantity), 0) AS tickets_sold,
+       COALESCE(SUM(t.quantity) FILTER (WHERE t.status = 'paid'), 0) AS tickets_sold
        COALESCE(SUM(t.total_price) FILTER (WHERE t.status = 'paid'), 0) AS revenue
 FROM festival AS f
 LEFT JOIN concert AS c ON c.festival_id = f.festival_id
