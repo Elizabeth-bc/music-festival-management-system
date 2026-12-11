@@ -1,15 +1,5 @@
--- Appollon six-table schema for Supabase PostgreSQL.
--- This schema matches the supplied routines/triggers, verification script,
--- demo seed, and seven report queries.
---
--- Apply in order to a new or empty schema:
---   1. This DDL
---   2. The routines and triggers migration
---   3. verify.sql
---   4. seed.sql (optional demo data)
---   5. queries.sql
---
--- Check for existing tables and data before applying this to a project.
+
+
 
 BEGIN;
 
