@@ -2,19 +2,12 @@
 {% block title %}Sign in{% endblock %}
 {% block content %}
 <div class="login-layout">
-  <div class="login-art">
-    <div class="login-art-orb orb-one"></div><div class="login-art-orb orb-two"></div>
-    <a class="brand login-brand" href="{{ url_for('login') }}"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></a>
-    <div class="login-art-copy">
-      <div class="eyebrow"><span class="eyebrow-line"></span> THE NIGHT IS YOURS</div>
-      <h1>Make room<br>for <span>live.</span></h1>
-      <p>One place for the shows, the artists, and the moments that stay with you.</p>
-    </div>
-    <div class="login-art-foot"><span>CURATE THE MOMENT</span><span>01 — 06</span></div>
-  </div>
+  <video class="login-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="{{ url_for('static', filename='concert-aerial.mp4') }}" type="video/mp4">
+  </video>
   <div class="login-panel">
     <div class="login-panel-inner">
-      <div class="mobile-brand brand"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></div>
+      <a class="brand mobile-brand" href="{{ url_for('login') }}"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></a>
       <div class="eyebrow">WELCOME BACK</div>
       <h2>Sign in to Appollon</h2>
       <p class="muted-copy">Your next unforgettable night starts here.</p>

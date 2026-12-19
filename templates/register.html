@@ -2,19 +2,12 @@
 {% block title %}Create account{% endblock %}
 {% block content %}
 <div class="login-layout">
-  <div class="login-art">
-    <div class="login-art-orb orb-one"></div><div class="login-art-orb orb-two"></div>
-    <a class="brand login-brand" href="{{ url_for('login') }}"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></a>
-    <div class="login-art-copy">
-      <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT NIGHT OUT</div>
-      <h1>Find your<br><span>people.</span></h1>
-      <p>Make an account, discover upcoming shows, and keep your tickets in one place.</p>
-    </div>
-    <div class="login-art-foot"><span>LIVE STARTS HERE</span><span>02 — 06</span></div>
-  </div>
-  <div class="login-panel">
+  <video class="login-video" autoplay muted loop playsinline preload="auto" oncanplay="this.play().catch(() => {})" aria-hidden="true">
+    <source src="{{ url_for('static', filename='concert-stage.mp4') }}" type="video/mp4">
+  </video>
+  <div class="login-panel register-panel">
     <div class="login-panel-inner">
-      <div class="mobile-brand brand"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></div>
+      <a class="brand mobile-brand" href="{{ url_for('login') }}"><span class="brand-mark">A</span><span>Appollon<span class="brand-dot">.</span></span></a>
       <div class="eyebrow">JOIN THE CROWD</div>
       <h2>Create your account</h2>
       <p class="muted-copy">Sign up to find concerts and book tickets.</p>

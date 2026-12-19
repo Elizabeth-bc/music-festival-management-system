@@ -6,6 +6,16 @@
   <div><div class="eyebrow">YOUR FESTIVAL, AT A GLANCE</div><h1>{% if current_user.role == 'customer' %}Hey, {{ current_user.full_name.split()[0] }}{% else %}The big picture{% endif %}<span class="heading-period">.</span></h1><p class="muted-copy">{% if current_user.role == 'customer' %}Find your next show and keep your tickets close.{% else %}Everything happening across your festival universe.{% endif %}</p></div>
   {% if current_user.role == 'customer' %}<a class="button button-primary" href="{{ url_for('buy_ticket') }}">Explore concerts <span>→</span></a>{% else %}<a class="button button-primary" href="{{ url_for('resource_list', name='concerts') }}">Manage concerts <span>→</span></a>{% endif %}
 </div>
+<section class="dashboard-concert-hero" aria-label="Live concert experience">
+  <video class="dashboard-concert-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="{{ url_for('static', filename='concert-stage.mp4') }}" type="video/mp4">
+  </video>
+  <div class="dashboard-concert-overlay"></div>
+  <div class="dashboard-concert-copy">
+    <span class="eyebrow">LIVE EXPERIENCES</span>
+    <h2>Feel the stage.<br><span>Live the moment.</span></h2>
+  </div>
+</section>
 <div class="stats-grid {% if cards|length == 3 %}three-cards{% endif %}">
   {% for card in cards %}
   <article class="stat-card">
